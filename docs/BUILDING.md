@@ -10,6 +10,22 @@ GCC, `pkg-config`, SDL2 and OpenGL development packages. macOS uses Apple Clang
 and SDL2. On Windows, select a non-system drive for checkout, build and cache
 directories.
 
+### SDL backend
+
+SDL2 is the default and the supported backend. `GENESIS_SDL_BACKEND` selects
+it explicitly (`-DGENESIS_SDL_BACKEND=SDL2` or `SDL3`); Android and Switch
+always use SDL2. SDL3 support is in progress: the option, package discovery
+and link wiring exist, but the runner sources still use SDL2 APIs, so an SDL3
+build configures (with a warning) and does not compile yet. SDL3 needs 3.2.0
+or newer; with no installed package and `GENESIS_SDL3_FETCH` on (the default),
+CMake builds the pinned SDL3 release from source, or from
+`GENESIS_SDL3_SOURCE_DIR`.
+
+Runner and test sources include SDL only through `runner/sdl_compat.h`, and
+CMake targets link it only through `genesisrecomp_target_sdl()`
+(`cmake/GenesisSDL.cmake`). Configure stops if any target links both SDL2 and
+SDL3.
+
 ### Compressed inputs
 
 Install stable Rust and Cargo for recipes with Kosinski or Saxman Z80
