@@ -34,7 +34,7 @@
 #endif
 #endif
 
-#include <SDL2/SDL.h>
+#include "sdl_compat.h"
 #include "host_window_events.h"
 
 #include "backend_decls.h"   /* own decls â€” native builds have no clownmdemu paths */
