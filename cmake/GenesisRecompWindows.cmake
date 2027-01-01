@@ -30,7 +30,11 @@ endforeach()
 function(genesisrecomp_windows_runtime target)
     # Do this after a legacy title's staging commands, so it cannot replace the
     # selected SDL runtime with the VC package's different version.
-    foreach(_dll SDL2.dll libgcc_s_seh-1.dll libstdc++-6.dll libwinpthread-1.dll)
+    set(_sdl_dll SDL2.dll)
+    if(GENESIS_SDL_BACKEND STREQUAL "SDL3")
+        set(_sdl_dll SDL3.dll)
+    endif()
+    foreach(_dll ${_sdl_dll} libgcc_s_seh-1.dll libstdc++-6.dll libwinpthread-1.dll)
         if(EXISTS "${GENESIS_MINGW_ROOT}/bin/${_dll}")
             add_custom_command(TARGET ${target} POST_BUILD
                 COMMAND "${CMAKE_COMMAND}" -E copy_if_different
